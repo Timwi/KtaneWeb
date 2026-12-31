@@ -287,7 +287,7 @@ function initializePage(modules, initIcons, initDocDirs, initFilters, initSelect
         updateFilter();
     }
 
-    function setSort(srt, rvrse)
+    function setSort(srt, rvrse, callupdatefilter=true)
     {
         sort = srt;
         lStorage.setItem('sort', srt);
@@ -306,7 +306,7 @@ function initializePage(modules, initIcons, initDocDirs, initFilters, initSelect
         });
 
         viewsReady.get(view).Sort();
-        updateFilter();
+        if (callupdatefilter) updateFilter();
 
         $(document.body).removeClass(document.body.className.split(' ').filter(cls => cls.startsWith('sort-')).join(' ')).addClass(sorts[srt].bodyCss);
         $(sorts[srt].radioButton).prop('checked', true);
@@ -1073,7 +1073,7 @@ function initializePage(modules, initIcons, initDocDirs, initFilters, initSelect
         if (showAtTop.length !== showAtTopOfResults.length || !showAtTop.every(mod => showAtTopOfResults.includes(mod)))
         {
             showAtTopOfResults = showAtTop;
-            setSort(sort, reverse);
+            setSort(sort, reverse, false);
         }
 
         let n = 0;
